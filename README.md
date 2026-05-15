@@ -2,6 +2,8 @@
 
 A mobile-first UI prototype for a French learning platform, built with plain HTML, CSS, and JavaScript.
 
+Use the following link to view prototype: https://rryandang.github.io/-L-Agence-French-Prototype/
+
 ## Project Structure
 
 ```

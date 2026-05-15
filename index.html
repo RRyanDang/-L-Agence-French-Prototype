@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière — French Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo">Lumi<span>è</span>re</div>
+  <div class="flag-stripe">
+    <div style="background:#002395;"></div>
+    <div style="background:#fff;border:0.5px solid #e5e7eb;"></div>
+    <div style="background:#ED2939;"></div>
+  </div>
+  <div class="avatar" onclick="showToast('Logged in as Rania Dubois')">RD</div>
+</div>
+
+<div class="main">
+
+  <!-- HERO PROGRESS -->
+  <div class="hero">
+    <div class="hero-label">Unit 3 · Les Voyages</div>
+    <div class="hero-title">Daily French Practice</div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-meta">
+      <span>17 of 25 lessons complete</span>
+      <span class="progress-pct" id="progressPct">0%</span>
+    </div>
+  </div>
+
+  <!-- LESSONS -->
+  <div class="section">
+    <div class="section-title">This week's lessons</div>
+    <div class="lesson-list">
+
+      <div class="lesson-item done">
+        <div class="lesson-icon done">✅</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Vocabulary: À l'aéroport</div>
+          <div class="lesson-sub">32 words · 12 min</div>
+        </div>
+        <span class="lesson-badge badge-done">Done</span>
+      </div>
+
+      <div class="lesson-item done">
+        <div class="lesson-icon done">✅</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Dialogue: Réserver un hôtel</div>
+          <div class="lesson-sub">Listening + speaking</div>
+        </div>
+        <span class="lesson-badge badge-done">Done</span>
+      </div>
+
+      <div class="lesson-item" onclick="showToast('Continuing lesson…')">
+        <div class="lesson-icon active">📖</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Grammar: Le conditionnel</div>
+          <div class="lesson-sub">In progress · 60% done</div>
+        </div>
+        <span class="lesson-badge badge-active">Active</span>
+      </div>
+
+      <div class="lesson-item locked">
+        <div class="lesson-icon locked">🔒</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Writing: Une carte postale</div>
+          <div class="lesson-sub">Unlocks after grammar</div>
+        </div>
+        <span class="lesson-badge badge-locked">Locked</span>
+      </div>
+
+      <div class="lesson-item locked">
+        <div class="lesson-icon locked">🔒</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Quiz: Unit 3 Review</div>
+          <div class="lesson-sub">Final assessment</div>
+        </div>
+        <span class="lesson-badge badge-locked">Locked</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- HOMEWORK UPLOAD -->
+  <div class="section">
+    <div class="section-title">Homework</div>
+
+    <div class="upload-zone" onclick="showToast('File picker opened')">
+      <div class="upload-icon">📎</div>
+      <div class="upload-title">Drop your assignment here</div>
+      <div class="upload-sub">PDF, DOCX, MP3 · Max 20 MB</div>
+    </div>
+
+    <div class="submitted-file">
+      <div class="file-icon">📄</div>
+      <div class="file-info">
+        <div class="file-name">conditionnel_exercices.pdf</div>
+        <div class="file-meta">Submitted · May 10 · 1.2 MB</div>
+      </div>
+      <span class="file-status">Reviewed</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TEACHER FEEDBACK -->
+  <div class="section">
+    <div class="section-title">Teacher feedback</div>
+
+    <div class="feedback-box">
+      <div class="feedback-header">
+        <div class="teacher-avatar">IM</div>
+        <div>
+          <div class="teacher-name">Isabelle Martin</div>
+          <div class="teacher-role">French Teacher · B1–B2</div>
+        </div>
+        <div class="feedback-timestamp">2 days ago</div>
+      </div>
+
+      <div class="feedback-body">
+        <p class="feedback-text">
+          Très bien, Rania! Your use of
+          <span class="feedback-highlight">le conditionnel passé</span>
+          in exercise 3 was excellent — a real improvement since last week. 
+          Watch your agreement in the second paragraph: 
+          <span class="feedback-highlight">« elle serait allée »</span> 
+          needs the feminine ending. Keep up the great effort! 🌟
+        </p>
+      </div>
+
+      <div class="reply-area">
+        <textarea class="reply-input" placeholder="Reply to Isabelle…" rows="1" id="replyInput"></textarea>
+        <button class="reply-btn" onclick="sendReply()" aria-label="Send reply">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="setNav(this)">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Home</span>
+  </div>
+  <div class="nav-item" onclick="setNav(this)">
+    <span class="nav-icon">📚</span>
+    <span class="nav-label">Lessons</span>
+  </div>
+  <div class="nav-item" onclick="setNav(this)">
+    <span class="nav-icon">📝</span>
+    <span class="nav-label">Tasks</span>
+  </div>
+  <div class="nav-item" onclick="setNav(this)">
+    <span class="nav-icon">💬</span>
+    <span class="nav-label">Messages</span>
+  </div>
+  <div class="nav-item" onclick="setNav(this)">
+    <span class="nav-icon">👤</span>
+    <span class="nav-label">Profile</span>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
